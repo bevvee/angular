@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { UpperCasePipe, LowerCasePipe, DatePipe } from '@angular/common';
+import { UpperCasePipe, DatePipe } from '@angular/common';
+import { Component, signal, computed, effect } from '@angular/core';
 import { TitleColorPipePipe } from '../Pipe/title-color-pipe-pipe';
 
 @Component({
@@ -9,18 +9,36 @@ import { TitleColorPipePipe } from '../Pipe/title-color-pipe-pipe';
   styleUrl: './task-list.scss',
 })
 export class TaskList {
-  //tasks:{ id: number; title: string; description: string; dueDate?: string }[] = [];
-  tasks: Task[] = [
-    {
-      id: 1,
-      title: 'Task 1',
-      description: 'Description for Task 1',
+  tasks = signal<Task[]>([]);
+
+  count = computed(() => this.tasks().length);
+  constructor() {
+    effect(() => {
+      console.log(`Nombre total de tâches : ${this.count()}`);
+    });
+  }
+  add(task: Task) {
+    this.tasks.update(items => [...items, task]);
+  }
+
+  addTask() {
+    const newTask: Task = {
+      id: this.count() + 1,
+      title: 'Nouvelle tâche',
+      description: 'Tâche ajoutée au clic',
       completed: false,
       priority: 'medium',
-      dueDate: '2026-11-14'
-    }
-  ];
+      dueDate: new Date().toISOString()
+    };
+
+    this.add(newTask);
+  }
+
+  clear() {
+    this.tasks.set([]);
+  }
 }
+
 export interface Task {
   id: number;
   title: string;

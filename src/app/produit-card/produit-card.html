@@ -1,0 +1,5 @@
+<article class="produit-card">
+    <h2>{{ produit().name }}</h2>
+    <p>Price: {{ produit().price | currency }}</p>
+    <button type="button" (click)="addProductToCart()">Add to cart</button>
+</article>

@@ -1,0 +1,19 @@
+<section aria-labelledby="panier-title">
+  <h2 id="panier-title">Panier</h2>
+
+  @if (panier.lignes().length === 0) {
+    <p>Votre panier est vide.</p>
+  } @else {
+    <ul>
+      @for (ligne of panier.lignes(); track ligne.produit.id) {
+        <li>
+          {{ ligne.produit.name }} — {{ ligne.quantite }} ×
+          {{ ligne.produit.price | currency }}
+        </li>
+      }
+    </ul>
+  }
+
+  <p>Nombre de produits : {{ panier.sommeProduits() }}</p>
+  <p>Total : {{ panier.sommePrix() | currency }}</p>
+</section>

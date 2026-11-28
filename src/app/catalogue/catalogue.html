@@ -1,0 +1,10 @@
+<p>catalogue </p>
+
+<section>
+    @for (product of products(); track product.id) {
+        <app-produit-card
+            [produit]="product"
+            (addToCart)="addProductToCart($event)">
+        </app-produit-card>
+    }
+</section>
